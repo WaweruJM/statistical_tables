@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<rect width="100%" height="100%" fill="white"/>
+<line x1="80" y1="420" x2="740" y2="420" stroke="black" stroke-width="2"/>
+<path d="M80 420 C170 400,240 320,320 200 C360 120,385 100,400 100 C415 100,440 120,480 200 C560 320,630 400,740 420"
+fill="none" stroke="#d62728" stroke-width="4"/>
+<text x="280" y="50" font-size="24">Student's t Distribution</text>
+<text x="220" y="470" font-size="18">Heavier tails than Normal</text>
+</svg>

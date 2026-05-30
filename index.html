@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Statistical Tables | Interactive Distribution Explorer</title>
+  <!-- External CSS (style.css) -->
+  <link rel="stylesheet" href="style.css">
+  <!-- MathJax for LaTeX rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+  <!-- Chart.js for dynamic charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- JStat for distribution PDF, CDF, quantiles -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jstat/1.9.6/jstat.min.js"></script>
+</head>
+<body>
+<div id="progressBar"></div>
+<header class="header">
+  <div class="header-title">📊 STATISTICAL TABLES</div>
+  <nav>
+    <a href="#intro">📘 Introduction</a>
+    <a href="#parametric-core">📐 Parametric</a>
+    <a href="#nonparametric-core">🔹 Nonparametric</a>
+    <a href="#pdf-section">📑 PDF Library</a>
+    <button id="themeToggle" aria-label="Dark mode">🌙</button>
+  </nav>
+</header>
+
+<aside class="sidebar">
+  <h3>📖 Complete Contents</h3>
+  <ul>
+    <li><a href="#intro">1. Introduction to Statistical Tables</a></li>
+    <li><a href="#framework">2. Organizational Framework</a></li>
+    <li><a href="#parametric-core">📌 Parametric Tables Overview</a></li>
+    <li><a href="#zTable">Standard Normal (Z) Table</a></li>
+    <li><a href="#ttable">Student’s t‑Distribution</a></li>
+    <li><a href="#chisquare">Chi‑Square (χ²) Table</a></li>
+    <li><a href="#fdist">F‑Distribution Table</a></li>
+    <li><a href="#binomial">Binomial Distribution Table</a></li>
+    <li><a href="#nonparametric-core">🔹 Non‑Parametric Introduction</a></li>
+    <li><a href="#nonpar-framework">Organizational Framework (Non‑par)</a></li>
+    <li><a href="#mannWhitney">Mann‑Whitney U Table</a></li>
+    <li><a href="#kruskalWallis">Kruskal‑Wallis H Table</a></li>
+    <li><a href="#wilcoxon">Wilcoxon Signed‑Rank Table</a></li>
+    <li><a href="#kendall">Kendall’s Rank Correlation (τ)</a></li>
+    <li><a href="#kolmogorov">Kolmogorov‑Smirnov Table</a></li>
+    <li><a href="#pdf-section">📄 PDF Attachments</a></li>
+  </ul>
+</aside>
+
+<main>
+  <section class="hero">
+    <h1>Mastering Statistical Tables</h1>
+    <p>Complete reference for parametric & nonparametric inference — critical values, distributions, and asymptotic theory</p>
+    <input type="text" id="searchBox" placeholder="🔍 Search distributions, tests or concepts (Z-test, t-distribution, Mann-Whitney...)" autocomplete="off">
+  </section>
+
+  <!-- ========== 1. INTRODUCTION ========== -->
+  <section id="intro">
+    <h2>1. Introduction to Statistical Tables</h2>
+    <p>Statistical tables are tabulated numerical compilations that display mathematical properties of probability distributions used in inferential statistics. Statistical tables are arranged into identifiable rows and columns that indicate the critical value for a given significance to a given sample size. The significance level is commonly indicated in the column heads while the first column indicates the sample size considered. The intersecting cells contain the critical value for decision making.</p>
+    <p>Statistical tables support manual derivation of inferential conclusions by comparing computed statistics against theoretical thresholds.</p>
+    <p>The most common statistical table is the normal distribution table. Normal distribution table has z scores matched to actual corresponding probabilities for each z score to two decimal points. The z score to one decimal point is indicated in the first column while the first row indicates the z score to two decimal places. The intersecting cells indicate cumulative probability of occurrence from infinity to the z score. P value can be directly calculated from these probabilities in normal distribution table. Unlike other distributions, for sample sizes greater than 30, the shape of normal distribution is maintained and therefore critical values are similar for any higher sample size.</p>
+    <p>Statistical tables for other distributions are heavily dependent on the sample size considered and the level of significance chosen. Every test statistic calculated is different for a different sample size and significance level. Critical values are given in the tables for respective sample sizes and significance. Generally, column heads indicate the significance level and the row heads indicate sample size considered while intersecting cells indicate the respective critical values. The critical values are unique to the type of distribution and do not indicate the probability of observation directly. The critical values indicate rejection cutoffs. The probability values for the critical values are attained by further calculations unique to the distribution type.</p>
+    <p>A few key differences exist between the normal distribution table and other statistical tables. Normal distribution table displays probabilities of occurrence while other tables display critical values (rejection zones). Normal distribution table shows cumulative probability of occurrence from infinity to the respective z score while other tables display critical value for a given sample size for a chosen significance.</p>
+    <h3>Common uses of statistical tables</h3>
+    <ul>
+      <li>Conduct hypothesis testing</li>
+      <li>Estimate confidence intervals</li>
+      <li>Compute probabilities</li>
+      <li>Determine critical regions</li>
+      <li>Evaluate statistical significance</li>
+      <li>Validate asymptotic assumptions</li>
+    </ul>
+    <div class="pdf-mini-link">📘 <a href="assets/pdf/Statistical_Tables_Reference.pdf" target="_blank">Download full reference PDF</a></div>
+  </section>
+
+  <!-- ========== 2. ORGANIZATIONAL FRAMEWORK ========== -->
+  <section id="framework">
+    <h2>2. Organizational Framework of Statistical Tables</h2>
+    <p>Statistical tables are generally organized according to the following structure:</p>
+    <div class="card">
+      <h3>A. Distribution of the parent population</h3>
+      <p>The table identifies the theoretical distribution of the parent population being represented.</p>
+      <h3>B. Parameters that dictate the distribution shape</h3>
+      <p>Each table is indexed by parameters such as: degrees of freedom, mean and variance, probability levels, shape parameters, sample size.</p>
+      <h3>C. Probability Regions</h3>
+      <p>Tables may provide left-tail probabilities, right-tail probabilities, two-tailed probabilities, central probabilities, quantiles or percentile values.</p>
+      <h3>D. Test Statistic Values</h3>
+      <p>The rows and columns usually represent values of test statistics and their associated probabilities.</p>
+      <h3>E. Decision Thresholds</h3>
+      <p>Critical values are often provided for conventional significance levels: α = 0.10, 0.05, 0.01, 0.001.</p>
+    </div>
+    <p>Statistical tables can be grouped into two: <strong>Parametric distribution tables</strong> and <strong>Non‑parametric distribution tables</strong>.</p>
+  </section>
+
+  <!-- ========== PARAMETRIC SECTION ========== -->
+  <section id="parametric-core">
+    <h2>📐 Parametric Distribution Tables</h2>
+    <p>Parametric statistical procedures assume population distributions characterized by parameters. <strong>Key Parametric Distributions:</strong> Normal, t-distribution, Chi-square, F-distribution. <strong>Core Assumptions:</strong> Independence, Normality, Homoscedasticity, Interval or ratio measurement.</p>
+    <p><strong>Major Parametric Tests:</strong> Z-tests, t-tests, ANOVA, Pearson correlation, Linear regression, MANOVA, ANCOVA. Each parametric test derives its critical values from an associated probability distribution table.</p>
+  </section>
+
+  <!-- ========== STANDARD NORMAL (Z) interactive ========== -->
+  <section id="zTable">
+    <h2>📊 The Standard Normal Distribution Table (Z-Table)</h2>
+    <div class="definition">
+      <p><strong>Definition:</strong> The standard normal distribution is a continuous probability distribution with μ = 0 and σ² = 1. The Z‑table provides cumulative probabilities under the standard normal curve.</p>
+      \[ Z = \frac{X - \mu}{\sigma} \]
+    </div>
+    <ul>
+      <li><strong>Characteristics:</strong> Symmetric bell‑shaped distribution, Mean = Median = Mode, Total area under curve = 1, Asymptotic tails.</li>
+      <li><strong>Organization:</strong> Rows represent integer/first decimal of Z; columns represent second decimal; cumulative probability \(P(Z \le z)\).</li>
+      <li><strong>Applications:</strong> Probability estimation, confidence intervals, large sample hypothesis testing, standardization.</li>
+    </ul>
+    <!-- Interactive normal chart -->
+    <div class="interactive-card">
+      <div class="chart-controls">
+        <div class="param-row"><label>Mean (μ): <span id="normalMuVal">0</span></label><input type="range" id="normalMu" min="-3" max="3" step="0.1" value="0"></div>
+        <div class="param-row"><label>Std Dev (σ): <span id="normalSigmaVal">1</span></label><input type="range" id="normalSigma" min="0.5" max="3" step="0.05" value="1"></div>
+        <div class="param-row"><label>Significance α (two‑tail): </label><select id="normalAlpha"><option value="0.10">0.10</option><option value="0.05" selected>0.05</option><option value="0.01">0.01</option><option value="0.001">0.001</option></select></div>
+      </div>
+      <canvas id="normalDistChart" width="500" height="280" style="width:100%; max-width:700px; height:auto; background:white; border-radius:12px;"></canvas>
+      <div class="stats-note" id="normalStats">📐 Critical Z: ±1.960 | Tail probability = 0.05</div>
+    </div>
+    <div class="pdf-mini-link"><a href="assets/pdf/Statistical_Tables_Reference.pdf" target="_blank">📖 Z‑table critical values & examples</a></div>
+  </section>
+
+  <!-- Student's t-Distribution interactive -->
+  <section id="ttable">
+    <h2>📈 Student’s t‑Distribution Table</h2>
+    <p><strong>Definition:</strong> The t‑distribution is symmetric, heavy‑tailed for small df, developed for small‑sample inference.</p>
+    <div class="formula-block">\[ t = \frac{\bar{x} - \mu}{s / \sqrt{n}} \]</div>
+    <ul><li>Depends on degrees of freedom (df = n-1). As df → ∞, t → N(0,1).</li><li>Critical values change with sample size & α.</li></ul>
+    <div class="interactive-card">
+      <div class="chart-controls">
+        <div class="param-row"><label>Degrees of freedom (df = n-1): <span id="tdfVal">10</span></label><input type="range" id="tdf" min="1" max="50" step="1" value="10"></div>
+        <div class="param-row"><label>Significance α (two‑tail): </label><select id="tAlpha"><option value="0.10">0.10</option><option value="0.05" selected>0.05</option><option value="0.01">0.01</option><option value="0.001">0.001</option></select></div>
+      </div>
+      <canvas id="tDistChart" width="500" height="280" style="width:100%; max-width:700px; background:white; border-radius:12px;"></canvas>
+      <div class="stats-note" id="tStats">📐 t-critical: ±2.228 | df=10 | α=0.05</div>
+    </div>
+    <div class="pdf-mini-link"><a href="assets/pdf/Statistical_Tables_Reference.pdf" target="_blank">📎 t‑Distribution full tables</a></div>
+  </section>
+
+  <!-- Chi-Square Distribution interactive -->
+  <section id="chisquare">
+    <h2>📉 Chi‑Square (\(\chi^2\)) Distribution Table</h2>
+    <p><strong>Definition:</strong> Sum of squared independent standard normals: \(\chi^2 = \sum Z_i^2\). Positively skewed, depends on df.</p>
+    <ul><li>Applications: goodness‑of‑fit, variance tests, contingency tables.</li></ul>
+    <div class="interactive-card">
+      <div class="chart-controls">
+        <div class="param-row"><label>Degrees of freedom (df): <span id="chidfVal">5</span></label><input type="range" id="chidf" min="1" max="50" step="1" value="5"></div>
+        <div class="param-row"><label>Significance α (right‑tail): </label><select id="chiAlpha"><option value="0.10">0.10</option><option value="0.05" selected>0.05</option><option value="0.01">0.01</option><option value="0.001">0.001</option></select></div>
+      </div>
+      <canvas id="chiChart" width="500" height="280" style="width:100%; max-width:700px; background:white; border-radius:12px;"></canvas>
+      <div class="stats-note" id="chiStats">📐 χ² critical: 11.070 | df=5 | α=0.05</div>
+    </div>
+    <div class="pdf-mini-link"><a href="assets/pdf/Statistical_Tables_Reference.pdf" target="_blank">📘 χ² critical values</a></div>
+  </section>
+
+  <!-- F-Distribution interactive -->
+  <section id="fdist">
+    <h2>📊 F‑Distribution Table</h2>
+    <p><strong>Definition:</strong> Ratio of two scaled chi‑squares: \( F = \frac{\chi_1^2 / \nu_1}{\chi_2^2 / \nu_2} \). Used in ANOVA, variance ratio tests.</p>
+    <div class="interactive-card">
+      <div class="chart-controls">
+        <div class="param-row"><label>Numerator df (df1): <span id="fdf1Val">5</span></label><input type="range" id="fdf1" min="1" max="40" step="1" value="5"></div>
+        <div class="param-row"><label>Denominator df (df2): <span id="fdf2Val">10</span></label><input type="range" id="fdf2" min="1" max="50" step="1" value="10"></div>
+        <div class="param-row"><label>Significance α (right‑tail): </label><select id="fAlpha"><option value="0.10">0.10</option><option value="0.05" selected>0.05</option><option value="0.01">0.01</option></select></div>
+      </div>
+      <canvas id="fDistChart" width="500" height="280" style="width:100%; max-width:700px; background:white; border-radius:12px;"></canvas>
+      <div class="stats-note" id="fStats">📐 F-critical: 3.326 | df1=5, df2=10 | α=0.05</div>
+    </div>
+    <div class="pdf-mini-link"><a href="assets/pdf/Statistical_Tables_Reference.pdf" target="_blank">📎 F‑table (0.05, 0.01)</a></div>
+  </section>
+
+  <!-- Binomial Distribution interactive (discrete) -->
+  <section id="binomial">
+    <h2>🎲 Binomial Distribution Table</h2>
+    <p><strong>Definition:</strong> Models number of successes in n independent trials: \( P(X = x) = \binom{n}{x} p^x (1-p)^{n-x} \).</p>
+    <div class="interactive-card">
+      <div class="chart-controls">
+        <div class="param-row"><label>Trials (n, sample size): <span id="binNval">20</span></label><input type="range" id="binN" min="1" max="50" step="1" value="20"></div>
+        <div class="param-row"><label>Success prob (p): <span id="binPval">0.5</span></label><input type="range" id="binP" min="0.05" max="0.95" step="0.01" value="0.5"></div>
+      </div>
+      <canvas id="binomialChart" width="500" height="280" style="width:100%; max-width:700px; background:white; border-radius:12px;"></canvas>
+      <div class="stats-note" id="binStats">📊 Binomial(n=20, p=0.5) | Mean = 10.0, Variance = 5.0</div>
+    </div>
+    <div class="pdf-mini-link"><a href="assets/pdf/Statistical_Tables_Reference.pdf" target="_blank">Binomial cumulative tables PDF</a></div>
+  </section>
+
+  <!-- ========== NON-PARAMETRIC (unchanged content) ========== -->
+  <section id="nonparametric-core">
+    <h2>🔹 Non‑Parametric Statistical Tables</h2>
+    <p>Non‑parametric statistical methods constitute a major branch of inferential statistics developed for situations where classical parametric assumptions are violated or inappropriate. These methods rely less on strict distributional assumptions and often utilize ordinal, ranked, or categorical information.</p>
+    <div class="card"><h3>Comparative Framework</h3><ul><li>Rank‑Based Tests: Mann–Whitney, Wilcoxon, Kruskal–Wallis, Kendall’s tau</li><li>Distributional Tests: Kolmogorov–Smirnov</li><li>Exact versus Asymptotic Tables</li></ul></div>
+  </section>
+  <section id="nonpar-framework"><h2>Organizational Framework of Non‑Parametric Statistical Tables</h2><p>Non‑parametric tables are structured around sample size parameters, rank‑based statistics, tail probabilities, exact critical regions.</p></section>
+  <section id="mannWhitney"><h2>📌 Mann–Whitney U Statistic Table</h2><p>The Mann–Whitney U test is a non‑parametric alternative to independent t‑test. Based on ranks. <span class="formula-block">\(U = n_1 n_2 + \frac{n_1(n_1+1)}{2} - R_1\)</span></p><div class="pdf-mini-link"><a href="assets/pdf/Statistical_Tables_Reference.pdf" target="_blank">Mann‑Whitney exact critical values</a></div></section>
+  <section id="kruskalWallis"><h2>📊 Kruskal‑Wallis H Table</h2><p>Non‑parametric alternative to one‑way ANOVA. \(H = \frac{12}{N(N+1)}\sum \frac{R_i^2}{n_i} - 3(N+1)\). Critical values approx χ²(k-1).</p><div class="pdf-mini-link"><a href="assets/pdf/Statistical_Tables_Reference.pdf" target="_blank">Kruskal‑Wallis reference</a></div></section>
+  <section id="wilcoxon"><h2>📈 Wilcoxon Signed‑Rank Statistic Table</h2><p>Alternative to paired t‑test. Based on signed ranks of differences.</p><div class="pdf-mini-link"><a href="assets/pdf/Statistical_Tables_Reference.pdf" target="_blank">Wilcoxon critical values</a></div></section>
+  <section id="kendall"><h2>📐 Kendall’s Rank Correlation (τ) Table</h2><p>Non‑parametric measure of ordinal association. \(\tau = (C-D)/[n(n-1)/2]\).</p><div class="pdf-mini-link"><a href="assets/pdf/Statistical_Tables_Reference.pdf" target="_blank">Kendall τ significance tables</a></div></section>
+  <section id="kolmogorov"><h2>📉 Kolmogorov–Smirnov (K‑S) Statistic Table</h2><p>Goodness‑of‑fit test based on maximum difference between empirical and theoretical CDF.</p><div class="pdf-mini-link"><a href="assets/pdf/Statistical_Tables_Reference.pdf" target="_blank">K‑S distribution tables</a></div></section>
+
+  <!-- PDF section -->
+  <section id="pdf-section">
+    <h2>📚 Statistical Tables PDF Compendium</h2>
+    <div class="pdf-container"><iframe src="assets/pdf/Statistical_Tables_Reference.pdf" title="Statistical Tables Reference Handbook"></iframe></div>
+    <a class="downloadBtn" href="assets/pdf/Statistical_Tables_Handbook.pdf" download>📥 Download Complete Handbook (PDF)</a>
+  </section>
+  <footer><p>© 2026 Statistical Tables. <br>Scholarly Academic Resource by </p>
+    <p><a href="https://wawerujm.github.io" target="_blank">James Waweru</a> </p></footer>
+  <button id="backToTop" title="Back to top">↑</button>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

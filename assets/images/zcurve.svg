@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<rect width="100%" height="100%" fill="white"/>
+<line x1="80" y1="420" x2="740" y2="420" stroke="black" stroke-width="2"/>
+<line x1="400" y1="80" x2="400" y2="420" stroke="#999" stroke-dasharray="6,6"/>
+<path d="M80 420 C180 420,250 350,320 180 C350 100,380 90,400 90 C420 90,450 100,480 180 C550 350,620 420,740 420"
+fill="none" stroke="#1f77b4" stroke-width="4"/>
+<text x="300" y="50" font-size="24">Standard Normal Distribution (Z)</text>
+<text x="390" y="450" font-size="20">0</text>
+</svg>
